@@ -1,0 +1,44 @@
+/* Frost Ember Pinball — page shell: dark room, centred table, no scroll. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 700px at 30% 20%, #0a2a4a 0%, #05081c 55%, #1c0a04 100%);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #d9ecff;
+}
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+}
+#game {
+  width: min(1280px, 98vw, calc((100vh - 70px) * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(140, 210, 255, 0.35);
+  touch-action: none;
+  cursor: pointer;
+  background: #070d28;
+}
+/* Short viewports (e.g. a 1280x720 window): table fills the frame and the
+   hint hides — the controls are already printed on the HUD panel. */
+@media (max-height: 740px) {
+  #stage { padding: 0; gap: 0; }
+  #game { width: min(1280px, 100vw, calc(100vh * 16 / 9)); border-radius: 0; }
+  #hint { display: none; }
+}
+#hint {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(205, 230, 255, 0.85);
+  text-align: center;
+}
